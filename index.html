@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindVerse - A Creative Experience</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-container">
+            <div class="logo-welcome">
+                <h1 class="brand-name">mindverse</h1>
+                <p class="brand-signature">by Ememzyvisuals</p>
+            </div>
+            <div class="welcome-content">
+                <h2 class="welcome-question">What should I call you?</h2>
+                <input type="text" id="nameInput" placeholder="Enter your name..." maxlength="30">
+                <button id="enterBtn" class="primary-btn">Enter MindVerse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="screen">
+        <header class="main-header">
+            <div class="logo">
+                <h1 class="brand-name">mindverse</h1>
+                <p class="brand-signature">by Ememzyvisuals</p>
+            </div>
+            <div class="header-right">
+                <div class="datetime-display">
+                    <div id="currentTime" class="time-display"></div>
+                    <div id="currentDate" class="date-display"></div>
+                </div>
+                <div class="user-info">
+                    <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+                    <span id="userName"></span>
+                    <button id="logoutBtn" class="icon-btn">↻</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="greeting-section">
+                <h2 id="greetingText"></h2>
+                <div class="daily-quote">
+                    <p id="dailyQuote"></p>
+                </div>
+                <p class="tagline">This space was crafted with intention — by Ememzyvisuals.</p>
+            </div>
+
+            <div class="mood-grid">
+                <div class="mood-card" data-section="fun">
+                    <div class="mood-icon">😄</div>
+                    <h3>Fun</h3>
+                    <p>Jokes, comedy, and laughter</p>
+                </div>
+                <div class="mood-card" data-section="creative">
+                    <div class="mood-icon">🎨</div>
+                    <h3>Creative</h3>
+                    <p>Prompts and inspiration</p>
+                </div>
+                <div class="mood-card" data-section="chill">
+                    <div class="mood-icon">🌙</div>
+                    <h3>Chill</h3>
+                    <p>Relax and unwind</p>
+                </div>
+                <div class="mood-card" data-section="brain">
+                    <div class="mood-icon">🧠</div>
+                    <h3>Brain</h3>
+                    <p>Think and solve</p>
+                </div>
+                <div class="mood-card" data-section="stories">
+                    <div class="mood-icon">📖</div>
+                    <h3>Stories</h3>
+                    <p>Read and imagine</p>
+                </div>
+                <div class="mood-card" data-section="storybook">
+                    <div class="mood-icon">📚</div>
+                    <h3>Storybook</h3>
+                    <p>Complete novels by Ememzyvisuals</p>
+                </div>
+                <div class="mood-card" data-section="games">
+                    <div class="mood-icon">🎮</div>
+                    <h3>Mini-Games</h3>
+                    <p>Play and compete</p>
+                </div>
+            </div>
+
+            <!-- Admin Panel (only for EMEMZYVISUALS) -->
+            <div id="adminPanel" class="admin-panel hidden">
+                <h3>🔐 Admin Dashboard</h3>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h4 id="totalUsers">0</h4>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="activeToday">0</h4>
+                        <p>Active Today</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="totalSessions">0</h4>
+                        <p>Total Sessions</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>A creative experience by Ememzyvisuals</p>
+        </footer>
+    </div>
+
+    <!-- Content Screens -->
+    <div id="funScreen" class="screen content-screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>Fun Zone</h2>
+        </div>
+        <div class="content-area">
+            <div class="content-display" id="funContent"></div>
+            <button class="refresh-btn">Get Another 🔄</button>
+        </div>
+    </div>
+
+    <div id="creativeScreen" class="screen content-screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>Creative Space</h2>
+        </div>
+        <div class="content-area">
+            <div class="content-display" id="creativeContent"></div>
+            <button class="refresh-btn">Get Another 🔄</button>
+        </div>
+    </div>
+
+    <div id="chillScreen" class="screen content-screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>Chill Corner</h2>
+        </div>
+        <div class="content-area">
+            <div class="content-display" id="chillContent"></div>
+            <button class="refresh-btn">Get Another 🔄</button>
+        </div>
+    </div>
+
+    <div id="brainScreen" class="screen content-screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>Brain Teasers</h2>
+        </div>
+        <div class="content-area">
+            <div class="content-display" id="brainContent"></div>
+            <button class="refresh-btn">Get Another 🔄</button>
+        </div>
+    </div>
+
+    <div id="storiesScreen" class="screen content-screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>Story Universe</h2>
+        </div>
+        <div class="content-area">
+            <div class="content-display" id="storiesContent"></div>
+            <button class="refresh-btn">Get Another 🔄</button>
+        </div>
+    </div>
+
+    <!-- Storybook Screen -->
+    <div id="storybookScreen" class="screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>📚 Storybook by Ememzyvisuals</h2>
+            <button id="adminUploadBtn" class="admin-btn hidden">+ Upload Story</button>
+        </div>
+        <div class="storybook-container">
+            <div class="storybook-menu" id="storybookMenu">
+                <!-- Story selection will be populated here -->
+            </div>
+            <div class="storybook-reader hidden" id="storybookReader">
+                <div class="story-header">
+                    <button class="back-to-menu-btn" id="backToMenu">← Back to Stories</button>
+                    <h2 id="storyTitle"></h2>
+                    <p class="story-author">by Ememzyvisuals</p>
+                </div>
+                <div class="chapter-navigation">
+                    <button class="chapter-nav-btn" id="prevChapter">← Previous</button>
+                    <span id="chapterIndicator">Chapter 1 of 10</span>
+                    <button class="chapter-nav-btn" id="nextChapter">Next →</button>
+                </div>
+                <div class="story-content" id="storyContent"></div>
+                <div class="chapter-navigation">
+                    <button class="chapter-nav-btn" id="prevChapter2">← Previous</button>
+                    <span id="chapterIndicator2">Chapter 1 of 10</span>
+                    <button class="chapter-nav-btn" id="nextChapter2">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Upload Modal -->
+    <div id="storyUploadModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 Upload New Story</h2>
+                <button class="modal-close" id="closeUploadModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="storyUploadForm">
+                    <div class="form-group">
+                        <label>Story Title *</label>
+                        <input type="text" id="storyTitle_input" required placeholder="e.g., The Eternal Paradox">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Genre *</label>
+                        <input type="text" id="storyGenre" required placeholder="e.g., Sci-Fi Thriller">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="storyDescription" required rows="3" placeholder="Brief description of your story..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cover Color</label>
+                        <input type="color" id="storyCoverColor" value="#6366f1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Number of Chapters *</label>
+                        <input type="number" id="numChapters" min="1" max="50" value="10" required>
+                        <button type="button" id="generateChapterInputs" class="secondary-btn">Generate Chapter Fields</button>
+                    </div>
+                    
+                    <div id="chaptersContainer"></div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="secondary-btn" id="cancelUpload">Cancel</button>
+                        <button type="submit" class="primary-btn">Upload Story</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Screen -->
+    <div id="gamesScreen" class="screen">
+        <div class="content-header">
+            <button class="back-btn">← Back</button>
+            <h2>Mini-Games Arena</h2>
+        </div>
+        <div class="games-menu">
+            <div class="game-category" data-game="color-memory">
+                <h3>🎨 Color Memory</h3>
+                <p>Remember the sequence</p>
+            </div>
+            <div class="game-category" data-game="word-race">
+                <h3>⚡ Word Race</h3>
+                <p>Type as fast as you can</p>
+            </div>
+            <div class="game-category" data-game="word-builder">
+                <h3>🔤 Word Builder</h3>
+                <p>Form words from letters</p>
+            </div>
+            <div class="game-category" data-game="riddle-master">
+                <h3>🧩 Riddle Master</h3>
+                <p>Solve creative riddles</p>
+            </div>
+            <div class="game-category" data-game="story-path">
+                <h3>📚 Story Path</h3>
+                <p>Choose your adventure</p>
+            </div>
+            <div class="game-category" data-game="reaction-test">
+                <h3>⚡ Reaction Test</h3>
+                <p>Test your reflexes</p>
+            </div>
+            <div class="game-category" data-game="pattern-puzzle">
+                <h3>🔢 Pattern Puzzle</h3>
+                <p>Find the pattern</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Containers -->
+    <div id="gameContainer" class="screen game-screen">
+        <div class="content-header">
+            <button class="back-btn" id="gameBackBtn">← Back to Games</button>
+            <h2 id="gameTitle"></h2>
+        </div>
+        <div id="gameArea" class="game-area"></div>
+    </div>
+
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
